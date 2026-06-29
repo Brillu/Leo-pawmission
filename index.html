@@ -1,0 +1,321 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leo's Pawmission 🐾</title>
+<style>
+:root{
+  --brown:#5a3a1d; --gold:#f3bd45; --cream:#fff8df; --pink:#ff7f9d;
+  --blue:#6da8ff; --green:#57bd7b; --white:#fffdf8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(243,189,69,.34), transparent 30%),
+    radial-gradient(circle at 90% 22%, rgba(255,127,157,.22), transparent 30%),
+    linear-gradient(135deg,#fff5dd,#fffdf8);
+  display:flex; justify-content:center; align-items:center; padding:20px; color:var(--brown);
+}
+.app{
+  width:100%; max-width:470px; min-height:680px; background:rgba(255,255,255,.9);
+  border-radius:34px; padding:24px; box-shadow:0 20px 50px rgba(90,58,29,.16);
+  position:relative; overflow:hidden;
+}
+.float{position:absolute; opacity:.12; font-size:32px; animation:float 5s ease-in-out infinite; pointer-events:none}
+.f1{top:18px;left:22px}.f2{top:70px;right:20px;animation-delay:1s}.f3{bottom:58px;left:22px;animation-delay:2s}.f4{bottom:18px;right:28px;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-12px) rotate(9deg)}}
+.screen{display:none; min-height:620px; flex-direction:column; justify-content:center; text-align:center; position:relative; z-index:2}
+.screen.active{display:flex}
+.leo{font-size:92px; text-align:center; cursor:pointer; animation:bop 2s ease-in-out infinite}
+@keyframes bop{50%{transform:scale(1.04) rotate(-2deg)}}
+h1{font-size:2.05rem; margin:.15em 0 .35em; line-height:1.05}
+h2{font-size:1.55rem; margin:.2em 0 .4em}
+p{font-size:1.08rem; line-height:1.45; margin:.65em 0}
+.box{
+  background:var(--cream); border:2px dashed rgba(90,58,29,.20); border-radius:24px;
+  padding:17px; margin:16px 0; text-align:left;
+}
+.center{text-align:center}
+.small{font-size:.92rem;opacity:.78}
+.btn{
+  display:block; width:100%; padding:15px 18px; border:none; border-radius:999px;
+  margin:10px 0; font-size:1rem; font-weight:850; cursor:pointer; transition:.16s ease;
+}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.03)}
+.btn:active{transform:scale(.97)}
+.yes{background:var(--pink);color:#fff}.maybe{background:var(--blue);color:#fff}.no{background:#eee;color:var(--brown)}
+.gold{background:var(--gold);color:#fff}.green{background:var(--green);color:#fff}
+.paw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.paw{
+  height:78px;border-radius:22px;border:2px solid rgba(90,58,29,.10);background:#fff;
+  display:grid;place-items:center;font-size:34px;cursor:pointer;box-shadow:0 8px 20px rgba(90,58,29,.08);
+  transition:.18s ease;
+}
+.paw:hover{transform:translateY(-4px) rotate(-3deg)}
+.paw.done{background:#fff0ba;transform:scale(.96)}
+.meter{height:17px;border-radius:999px;background:#eeddbb;overflow:hidden;margin:14px 0}
+.bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold),var(--pink));transition:.6s ease}
+.thought{
+  background:#fff; border-radius:20px; padding:14px; box-shadow:0 8px 20px rgba(90,58,29,.08);
+  font-weight:750; min-height:54px; display:flex; align-items:center; justify-content:center;
+}
+.hidden{display:none!important}
+.heart,.confetti{position:fixed;pointer-events:none;z-index:99;font-size:24px}
+.heart{animation:rise 1.5s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-135px) scale(1.45)}}
+.confetti{top:-20px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:0}}
+
+.no-wrap{position:relative;height:120px;margin-top:8px;border-radius:24px;background:#fff8df;border:2px dashed rgba(90,58,29,.16);overflow:hidden}
+#movingNo{position:absolute;left:50%;top:34px;transform:translateX(-50%);transition:all .09s cubic-bezier(.2,1.3,.2,1);width:auto;min-width:170px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="float f1">🐾</div><div class="float f2">🦴</div><div class="float f3">💛</div><div class="float f4">🐶</div>
+
+  <section class="screen active" id="s1">
+    <div class="leo" onclick="heartBurst(event)">🐶</div>
+    <h1>Henlo! I'm Leo.</h1>
+    <div class="box">
+      <p><strong>🐾 Official Pawmission #001</strong></p>
+      <p>Thank you for your <strong>pwatience</strong> while I prepare this very <strong>impawtant</strong> message.</p>
+      <p>I'm a <strong>pawfessional</strong> tail wagger and Chief Happiness Officer.</p>
+    </div>
+    <button class="btn yes" onclick="show('s2')">Continue my pawmission 🐾</button>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="leo">🦴</div>
+    <h1>First, a tiny disclaimer.</h1>
+    <div class="box">
+      <p>Before you keep reading, I want to make one thing crystal clear...</p>
+      <p><strong>This isn't about getting back together or asking for a wewationship.</strong></p>
+      <p>My hooman already told you that.</p>
+      <p>This is just a tiny invitation for a relaxed hangout with me included, if you feel comfortable.</p>
+      <p class="small">Zero pressure. Zero expectations. Maximum puppy cuddles.</p>
+    </div>
+    <button class="btn gold" onclick="show('s3')">I understand, Leo 🐶</button>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="leo">🐾</div>
+    <h1>Tap the paw stamps</h1>
+    <p>Leo needs three paw stamps to unlock the final message.</p>
+    <div class="paw-grid">
+      <div class="paw" onclick="tapPaw(this)">🐾</div>
+      <div class="paw" onclick="tapPaw(this)">🐾</div>
+      <div class="paw" onclick="tapPaw(this)">🐾</div>
+    </div>
+    <div class="box center">
+      <p id="pawText"><strong>0/3 paw stamps collected</strong></p>
+      <div class="meter"><div class="bar" id="pawBar"></div></div>
+    </div>
+    <button id="pawNext" class="btn yes hidden" onclick="show('s4')">Unlock Leo thoughts 💛</button>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="leo">💭</div>
+    <h1>Random Leo thoughts</h1>
+    <div class="thought" id="thought">🐾 I pwomise I don't bite... unless you're a tennis ball.</div>
+    <button class="btn gold" onclick="newThought()">Another Leo thought 🦴</button>
+    <button class="btn yes" onclick="show('s5')">Continue to final pawmission</button>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="leo" onclick="heartBurst(event)">🐶</div>
+    <h1>You've been pawproved! 💛</h1>
+    <div class="box">
+      <p>Would you be open to borrowing my hooman for a little while?</p>
+      <p>I'll come too, obviously. Someone has to keep him entertained.</p>
+    </div>
+    <button class="btn green" onclick="prepareDecision('yes')">Yes — that sounds pawsome 💛</button>
+    <button class="btn maybe" onclick="prepareDecision('maybe')">Maybe — keep it super casual 🐾</button>
+    <div class="no-wrap" id="noWrap">
+      <button class="btn no" id="movingNo" onclick="moveNoButton(event)">No, but thank you 🤍</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s6">
+    <div class="leo">🥹</div>
+    <h1 id="endTitle">One last pawmission...</h1>
+    <div class="box center">
+      <p id="endMsg"></p>
+    </div>
+
+    <div class="box">
+      <p><strong>Message to send:</strong></p>
+      <p id="decisionMessage" style="background:#fff;border-radius:16px;padding:14px;margin-top:10px;"></p>
+    </div>
+
+    <button class="btn yes" onclick="copyDecision()">Copy Leo's message 📨</button>
+        <button class="btn no" onclick="show('s5')">Back</button>
+  </section>
+</div>
+
+<script>
+let pawCount=0;
+const thoughts=[
+"🐾 I pwomise I don't bite... unless you're a tennis ball.",
+"🦴 Treats are optional... but appreciated.",
+"💛 My hooman is pretending not to be nervous.",
+"🐶 I hope this made you smile.",
+"✨ Have a fur-tastic day!",
+"🥹 I am trying very hard to look pawfessional.",
+"🐾 This pawmission was typed with tiny paws.",
+"🦴 I accept belly rubs as emotional support."
+];
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tapPaw(el){
+ if(el.classList.contains('done')) return;
+ el.classList.add('done');
+ el.textContent='💛';
+ pawCount++;
+ document.getElementById('pawText').innerHTML='<strong>'+pawCount+'/3 paw stamps collected</strong>';
+ document.getElementById('pawBar').style.width=(pawCount/3*100)+'%';
+ popHeart();
+ if(pawCount===3){
+   document.getElementById('pawText').innerHTML='<strong>All paw stamps collected. Leo is impressed.</strong>';
+   document.getElementById('pawNext').classList.remove('hidden');
+   confetti();
+ }
+}
+
+function newThought(){
+ const thought=thoughts[Math.floor(Math.random()*thoughts.length)];
+ document.getElementById('thought').textContent=thought;
+ popHeart();
+}
+
+let chosenDecisionMessage = "";
+
+function prepareDecision(type){
+ const messages = {
+  yes: {
+   top: "YAY! Leo is doing happy zoomies! 🐾 Could you send one tiny message so my hooman knows the pawmission worked?",
+   msg: "Hi 😊 Leo completed his pawmission successfully. I’d be happy to go for that casual hangout with you two. 🐶💛"
+  },
+  maybe: {
+   top: "That is okay! Leo says there is no rush. Could you send one tiny message so my hooman knows to use extra pwatience?",
+   msg: "Hi 😊 Leo almost convinced me. I’m not saying no — I just need a little more pwatience and for it to stay very relaxed. 🐾"
+  },
+  no: {
+   top: "That is completely okay. Leo says there are no wrong answers. Could you send one tiny message so my hooman knows?",
+   msg: "Hi 😊 Please tell Leo he did an amazing job, but I’m going to pass this time. I hope he still gets lots of treats. 🐶💛"
+  }
+ };
+
+ chosenDecisionMessage = messages[type].msg;
+ document.getElementById('endMsg').textContent = messages[type].top;
+ document.getElementById('decisionMessage').textContent = chosenDecisionMessage;
+ show('s6');
+ if(type === "yes") confetti();
+}
+
+function copyDecision(){
+ navigator.clipboard.writeText(chosenDecisionMessage).then(function(){
+   document.querySelector('#s6 .btn.yes').textContent = "Copied! Now send it 💛";
+ }).catch(function(){
+   alert(chosenDecisionMessage);
+ });
+}
+
+function popHeart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['💛','🐾','✨'][Math.floor(Math.random()*3)];
+ h.style.left=(45+Math.random()*12)+'vw';
+ h.style.top=(58+Math.random()*10)+'vh';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),1600);
+}
+
+function heartBurst(e){
+ for(let i=0;i<8;i++){
+   const h=document.createElement('div');
+   h.className='heart';
+   h.textContent=['💛','🐾','✨'][Math.floor(Math.random()*3)];
+   h.style.left=(e.clientX+(Math.random()*80-40))+'px';
+   h.style.top=(e.clientY+(Math.random()*50-25))+'px';
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),1600);
+ }
+}
+
+function confetti(){
+ const items=['🐾','💛','🎉','✨','🦴','🐶'];
+ for(let i=0;i<34;i++){
+   const c=document.createElement('div');
+   c.className='confetti';
+   c.textContent=items[Math.floor(Math.random()*items.length)];
+   c.style.left=Math.random()*100+'vw';
+   c.style.animationDelay=Math.random()*.5+'s';
+   c.style.fontSize=(18+Math.random()*16)+'px';
+   document.body.appendChild(c);
+   setTimeout(()=>c.remove(),2600);
+ }
+}
+
+
+
+let noMoveClicks = 0;
+
+function moveNoButton(e){
+ if(e){ e.preventDefault(); }
+
+ const btn = document.getElementById('movingNo');
+ const wrap = document.getElementById('noWrap');
+ noMoveClicks++;
+
+ const messages = [
+  "Leo dodged that 🐾",
+  "Are you suuuure? 🥺",
+  "The no is running away 🐶",
+  "Leo says try again 🦴",
+  "Nope, too slow 🙈",
+  "Puppy eyes activated 🥹",
+  "Leo has escaped again 🐕",
+  "This no is very shy 🤍"
+ ];
+
+ const maxX = Math.max(20, wrap.clientWidth - btn.offsetWidth - 20);
+ const maxY = Math.max(20, wrap.clientHeight - btn.offsetHeight - 20);
+
+ let x = Math.random() * maxX;
+ let y = Math.random() * maxY;
+
+ const currentX = parseFloat(btn.style.left) || maxX / 2;
+ const currentY = parseFloat(btn.style.top) || maxY / 2;
+
+ let guard = 0;
+ while(Math.abs(x - currentX) < maxX * 0.45 && guard < 30){
+   x = Math.random() * maxX;
+   guard++;
+ }
+
+ guard = 0;
+ while(Math.abs(y - currentY) < maxY * 0.30 && guard < 30){
+   y = Math.random() * maxY;
+   guard++;
+ }
+
+ btn.style.left = x + "px";
+ btn.style.top = y + "px";
+ btn.style.transform = "none";
+ btn.textContent = messages[(noMoveClicks - 1) % messages.length];
+
+ popHeart();
+}
+</script>
+</body>
+</html>
